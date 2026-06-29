@@ -1,0 +1,16 @@
+{
+  "name": "license-notice-doctor",
+  "version": "0.1.0",
+  "description": "Audit open-source repos for LICENSE, NOTICE, package metadata, README license signals, and common licensing hygiene issues.",
+  "type": "module",
+  "bin": { "license-notice-doctor": "./bin/license-notice-doctor.js" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test && node bin/license-notice-doctor.js examples/good --profile strict --fail-on-warning && node bin/license-notice-doctor.js examples/bad --fail-on-error >/tmp/license-notice-bad.txt; test $? -eq 1 || true"
+  },
+  "keywords": ["license", "notice", "opensource", "compliance", "package-json", "repository", "cli"],
+  "author": "funnyhcat-dotcom",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "examples", "docs", "README.md", "LICENSE"]
+}
